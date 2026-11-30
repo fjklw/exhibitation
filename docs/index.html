@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>박람회 일정</title>
+<meta name="theme-color" content="#1f4e78">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="grow">
+      <h1>국내 박람회 일정</h1>
+      <div class="meta" id="meta">불러오는 중…</div>
+    </div>
+    <button class="iconbtn" id="openSettings" aria-label="알림 설정">⚙<i class="warn" id="settingsWarn" hidden></i></button>
+  </header>
+  <div class="stats" id="stats"></div>
+  <div class="controls" id="controls">
+    <div class="row">
+      <div class="seg" role="group" aria-label="보기 방식">
+        <button id="vCal" aria-pressed="false">캘린더</button><button id="vList" aria-pressed="true">목록</button><button id="vCat" aria-pressed="false">분야별</button><button id="vStar" aria-pressed="false">★ 내 박람회</button>
+      </div>
+    </div>
+    <div class="row">
+      <input type="search" id="q" placeholder="박람회명·장소 검색 (예: 드론, 웨딩, 반도체)">
+      <button class="chip" id="onlyOn" aria-pressed="false">진행중</button>
+      <button class="chip" id="onlyNew" aria-pressed="false">신규</button>
+      <button class="chip toggle" id="toggleFilt" aria-pressed="false">필터</button>
+    </div>
+    <div class="row filt"><span class="lbl">분야</span><div class="row" id="cats"></div></div>
+    <div class="row filt"><span class="lbl">전시장</span><div class="row" id="venues"></div></div>
+  </div>
+  <div id="banner"></div>
+  <main id="main"></main>
+  <footer>
+    <div>수집 현황</div>
+    <ul id="status"></ul>
+    <div>매일 오전 9시 무렵 전시장 공식 홈페이지에서 자동으로 갱신됩니다. 킨텍스·벡스코 등 일부 전시장은 약 1개월 앞 일정만 공개합니다.</div>
+  </footer>
+</div>
+
+<dialog id="settings">
+  <form class="dlg" method="dialog" id="settingsForm">
+    <h2>알림 설정</h2>
+    <p>☆ 표시한 박람회는 <b>개막 7일 전</b>, 아래에서 고른 분야에 <b>새 박람회가 올라오면</b> ntfy 앱으로 알림이 옵니다. (매일 오전 9시 무렵 확인)</p>
+
+    <h3>관심 분야 (신규 등록 알림)</h3>
+    <div class="catgrid" id="catChecks"></div>
+
+    <h3>GitHub 연결 (설정 저장용, 처음 한 번)</h3>
+    <p>알림 서버가 내 ☆·관심 분야를 읽을 수 있도록 GitHub 저장소에 저장합니다. 연결하지 않으면 ☆은 이 폰에만 저장되고 알림은 오지 않습니다.</p>
+    <label><p>저장소 (소유자/이름)</p><input type="text" id="repo" placeholder="예: myid/expo" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+    <label><p>토큰 (Fine-grained, 이 저장소 Contents 읽기·쓰기)</p><input type="password" id="token" placeholder="github_pat_…" autocomplete="off"></label>
+    <div class="sync" id="syncMsg"></div>
+
+    <h3>알림 받는 휴대폰 설정</h3>
+    <ol>
+      <li>Play 스토어에서 <b>ntfy</b> 앱 설치</li>
+      <li>ntfy 앱 → <b>+</b> → 안내받은 토픽 이름 입력 → 구독</li>
+    </ol>
+    <div class="acts">
+      <button value="cancel" formnovalidate>닫기</button>
+      <button value="save" class="pri" id="saveSettings">저장</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="app.js"></script>
+</body>
+</html>
