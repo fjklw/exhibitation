@@ -1,4 +1,4 @@
-"""휴대폰 웹앱(docs/)이 읽는 데이터 파일 docs/events.json 생성."""
+"""휴대폰 웹앱(docs/)·안드로이드 앱(android/)이 읽는 데이터 파일 docs/events.json 생성."""
 from __future__ import annotations
 
 import json
@@ -15,6 +15,7 @@ def write(events: list[Event], new: list[Event], status: dict[str, str], now: da
     for row, e in zip(rows, events):
         row["key"] = e.key()
     data = {
+        "schema": 1,   # 안드로이드 앱이 읽는 형식 번호. 필드는 추가만 하고, 지우거나 뜻을 바꿀 땐 올릴 것
         "updated": now.strftime("%Y-%m-%d %H:%M"),
         "today": now.date().isoformat(),
         "cats": cats,

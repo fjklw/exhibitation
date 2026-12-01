@@ -3,3 +3,6 @@ __pycache__/
 logs/
 output/*.xlsx
 output/*.html
+*.jks
+*.keystore
+KEYSTORE_BASE64.txt
